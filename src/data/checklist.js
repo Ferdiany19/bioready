@@ -1,0 +1,92 @@
+export const checklist = [
+  {
+    id: 1,
+    domain: 'Pengetahuan',
+    statement: 'Saya mengetahui pengertian bahaya biologis di fasilitas pelayanan kesehatan.',
+    module: '/biological-hazards',
+  },
+  {
+    id: 2,
+    domain: 'Pengetahuan',
+    statement: 'Saya dapat mengidentifikasi sumber bahaya biologis di lingkungan kerja.',
+    module: '/biological-hazards',
+  },
+  {
+    id: 3,
+    domain: 'Pengetahuan',
+    statement: 'Saya mengetahui jalur masuk agen biologis ke dalam tubuh manusia.',
+    module: '/biological-hazards',
+  },
+  {
+    id: 4,
+    domain: 'Sikap',
+    statement: 'Saya menganggap pencegahan pajanan biologis merupakan bagian penting dari keselamatan kerja.',
+    module: '/prevention-guide',
+  },
+  {
+    id: 5,
+    domain: 'Sikap',
+    statement: 'Saya bersedia menerapkan prosedur pencegahan meskipun sedang bekerja dalam kondisi sibuk.',
+    module: '/prevention-guide',
+  },
+  {
+    id: 6,
+    domain: 'Persepsi risiko (HBM)',
+    statement: 'Saya menyadari bahwa pekerjaan saya memiliki kemungkinan pajanan bahaya biologis.',
+    module: '/biological-hazards',
+  },
+  {
+    id: 7,
+    domain: 'Persepsi risiko (HBM)',
+    statement: 'Saya memahami bahwa pajanan biologis dapat menimbulkan dampak kesehatan.',
+    module: '/biological-hazards',
+  },
+  {
+    id: 8,
+    domain: 'Persepsi risiko (HBM)',
+    statement: 'Saya percaya bahwa penerapan prosedur pencegahan dapat mengurangi risiko pajanan.',
+    module: '/prevention-guide',
+  },
+  {
+    id: 9,
+    domain: 'Persepsi risiko (HBM)',
+    statement: 'Saya dapat mengidentifikasi hambatan yang membuat saya sulit menerapkan pencegahan.',
+    module: '/prevention-guide',
+  },
+  {
+    id: 10,
+    domain: 'Persepsi risiko (HBM)',
+    statement: 'Saya merasa mampu melakukan tindakan pencegahan sesuai tugas dan kewenangan saya.',
+    module: '/prevention-guide',
+  },
+  {
+    id: 11,
+    domain: 'Perilaku pencegahan',
+    statement: 'Saya melakukan kebersihan tangan sesuai indikasi selama bekerja.',
+    module: '/prevention-guide',
+  },
+  {
+    id: 12,
+    domain: 'Perilaku pencegahan',
+    statement: 'Saya menggunakan APD sesuai jenis pekerjaan dan potensi pajanan.',
+    module: '/prevention-guide',
+  },
+  {
+    id: 13,
+    domain: 'Perilaku pencegahan',
+    statement: 'Saya membuang jarum dan benda tajam ke wadah khusus setelah digunakan.',
+    module: '/prevention-guide',
+  },
+  {
+    id: 14,
+    domain: 'Kesiapan individu',
+    statement: 'Saya mengetahui langkah awal yang harus dilakukan apabila mengalami pajanan biologis.',
+    module: '/post-exposure',
+  },
+  {
+    id: 15,
+    domain: 'Persepsi kesiapan institusi',
+    statement: 'Saya mengetahui cara melaporkan insiden pajanan biologis di fasilitas tempat saya bekerja.',
+    module: '/post-exposure#pelaporan-insiden',
+  },
+]
