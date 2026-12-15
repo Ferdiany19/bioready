@@ -1,0 +1,4 @@
+ersis.id {
+    encode zstd gzip
+    reverse_proxy bioready:80
+}
