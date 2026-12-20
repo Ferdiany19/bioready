@@ -3,7 +3,6 @@ import AnswerGroup from '../components/AnswerGroup.jsx'
 import ArticlePage from '../components/ArticlePage.jsx'
 import AssessmentStepActions from '../components/AssessmentStepActions.jsx'
 import AssessmentStepper from '../components/AssessmentStepper.jsx'
-import Callout from '../components/Callout.jsx'
 import LearningLinks from '../components/LearningLinks.jsx'
 import { checklist } from '../data/checklist.js'
 import { checklistChoices, scoreChecklist } from '../lib/scoring.js'
@@ -72,10 +71,28 @@ export default function Checklist({ title }) {
         <div className="space-y-4">
           <p>Seberapa siap Anda menghadapi bahaya biologis di tempat kerja? Gunakan checklist berikut untuk mengevaluasi pemahaman dan kesiapan Anda dalam menghadapi potensi pajanan bahaya biologis.</p>
           <p>Jawablah berdasarkan kondisi dan pengalaman Anda selama bekerja di fasilitas pelayanan kesehatan.</p>
-          <Callout>
-            <p>Pilih salah satu jawaban untuk setiap pernyataan: Ya, Tidak, atau Belum yakin. Tidak ada jawaban yang digunakan untuk menilai kompetensi klinis atau menentukan kelayakan seseorang bekerja.</p>
-            <p>Checklist ini adalah instrumen refleksi edukatif yang disusun untuk BIOREADY, bukan instrumen penelitian yang otomatis telah tervalidasi.</p>
-          </Callout>
+          <aside aria-labelledby="checklist-instructions" className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+            <h2 id="checklist-instructions" className="text-sm font-semibold text-brand-navy">
+              Pilih satu jawaban untuk setiap pernyataan
+            </h2>
+            <ul className="flex flex-wrap items-center gap-2 text-sm font-medium">
+              <li className="inline-flex items-center gap-1.5 rounded-lg bg-teal-50 px-2.5 py-1.5 text-teal-800">
+                <span aria-hidden="true" className="font-bold">✓</span>
+                Ya
+              </li>
+              <li className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1.5 text-slate-700">
+                <span aria-hidden="true" className="font-bold">−</span>
+                Tidak
+              </li>
+              <li className="inline-flex items-center gap-1.5 rounded-lg bg-amber-50 px-2.5 py-1.5 text-amber-900">
+                <span aria-hidden="true" className="font-bold">?</span>
+                Belum yakin
+              </li>
+            </ul>
+            <p className="border-t border-slate-100 pt-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
+              Checklist ini untuk refleksi edukatif. Hasil tidak digunakan untuk menilai kompetensi klinis atau kelayakan bekerja. Instrumen ini tidak otomatis tervalidasi untuk penelitian.
+            </p>
+          </aside>
         </div>
       )}
 

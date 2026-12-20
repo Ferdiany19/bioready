@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
 import AnswerGroup from '../components/AnswerGroup.jsx'
 import ArticlePage from '../components/ArticlePage.jsx'
 import AssessmentStepActions from '../components/AssessmentStepActions.jsx'
 import AssessmentStepper from '../components/AssessmentStepper.jsx'
 import Callout from '../components/Callout.jsx'
-import LearningLinks from '../components/LearningLinks.jsx'
-import { referencesPath } from '../data/navigation.js'
+import QuizLearningRecommendations from '../components/QuizLearningRecommendations.jsx'
 import { quiz } from '../data/quiz.js'
 import { scoreQuiz } from '../lib/scoring.js'
 
@@ -80,34 +78,36 @@ export default function Quiz({ title }) {
             </p>
             <p>{result.feedback}</p>
           </div>
-          <div className="space-y-2">
-            <h3 className="text-lg font-semibold text-brand-navy">Saran belajar</h3>
-            {result.recommendations.length > 0 ? (
-              <LearningLinks modules={result.recommendations} />
-            ) : (
-              <Link
-                to={referencesPath}
-                className="inline-flex min-h-11 items-center rounded-sm font-semibold text-teal-800 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
+          <QuizLearningRecommendations result={result} />
+          <details className="group rounded-xl border border-slate-200 bg-white">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 text-lg font-semibold text-brand-navy hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy sm:px-5 [&::-webkit-details-marker]:hidden">
+              <span>Kunci jawaban dan pembahasan</span>
+              <svg
+                aria-hidden="true"
+                className="size-6 shrink-0 text-teal-700 group-open:rotate-180 motion-safe:transition-transform"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               >
-                Referensi awal
-              </Link>
-            )}
-          </div>
-          <div className="space-y-3">
-            <h3 className="text-lg font-semibold text-brand-navy">Pembahasan</h3>
-            <ol className="list-none! space-y-3">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <ol className="list-none! space-y-3 border-t border-slate-200 p-4 sm:p-5">
               {result.results.map(({ id, question, options, answer, explanation, selected, correct }) => (
-                <li key={id} className="space-y-2 rounded-xl border border-slate-200 p-4 sm:p-5">
+                <li key={id} className={`space-y-2 rounded-xl border p-4 sm:p-5 ${correct ? 'border-emerald-200 bg-emerald-50' : 'border-red-200 bg-red-50'}`}>
                   <h4 className="font-semibold text-brand-navy">{id}. {question}</h4>
-                  <p>
+                  <p className={correct ? 'text-emerald-800' : 'text-red-800'}>
                     Jawaban Anda: {selected}. {options[selected]} <strong>({correct ? 'Benar' : 'Salah'})</strong>
                   </p>
-                  {!correct && <p>Jawaban benar: {answer}. {options[answer]}</p>}
+                  {!correct && <p className="font-medium text-emerald-800">Jawaban benar: {answer}. {options[answer]}</p>}
                   <p>Pembahasan: {explanation}</p>
                 </li>
               ))}
             </ol>
-          </div>
+          </details>
           <button type="button" className={resetClass} onClick={resetQuiz}>Ulangi Kuis</button>
         </section>
       ) : (

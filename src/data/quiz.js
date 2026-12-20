@@ -11,6 +11,8 @@ export const quiz = [
     answer: 'B',
     explanation: 'Bahaya biologis berkaitan dengan agen biologis seperti virus, bakteri, jamur, dan parasit yang dapat menimbulkan gangguan kesehatan.',
     module: '/biological-hazards',
+    reviewTopic: 'Pengertian bahaya biologis',
+    reviewSection: 'pengertian-bahaya-biologis',
   },
   {
     id: 2,
@@ -24,6 +26,8 @@ export const quiz = [
     answer: 'D',
     explanation: 'Agen biologis dapat masuk melalui kulit yang terluka, mukosa, dan saluran pernapasan, bergantung pada jenis agen dan kondisi pajanan.',
     module: '/biological-hazards',
+    reviewTopic: 'Jalur pajanan biologis',
+    reviewSection: 'jalur-pajanan-biologis',
   },
   {
     id: 3,
@@ -37,6 +41,8 @@ export const quiz = [
     answer: 'C',
     explanation: 'Kebersihan tangan dilakukan sesuai lima momen WHO dan indikasi lainnya, bukan hanya ketika tangan terlihat kotor.',
     module: '/prevention-guide',
+    reviewTopic: 'Lima momen kebersihan tangan',
+    reviewSection: 'kebersihan-tangan-hand-hygiene',
   },
   {
     id: 4,
@@ -50,6 +56,8 @@ export const quiz = [
     answer: 'B',
     explanation: 'Cuci luka dengan sabun dan air mengalir, kemudian laporkan insiden dan lakukan penilaian medis.',
     module: '/post-exposure',
+    reviewTopic: 'Tindakan awal setelah tertusuk jarum',
+    reviewSection: 'tindakan-pertama',
   },
   {
     id: 5,
@@ -63,6 +71,8 @@ export const quiz = [
     answer: 'C',
     explanation: 'Sarung tangan tidak menggantikan kebersihan tangan. Kebersihan tangan tetap diperlukan sebelum dan setelah penggunaan sesuai indikasi.',
     module: '/prevention-guide',
+    reviewTopic: 'Kebersihan tangan dan penggunaan sarung tangan',
+    reviewSection: 'kebersihan-tangan-hand-hygiene',
   },
   {
     id: 6,
@@ -76,6 +86,8 @@ export const quiz = [
     answer: 'C',
     explanation: 'Jarum bekas harus segera dibuang ke wadah benda tajam yang sesuai.',
     module: '/prevention-guide',
+    reviewTopic: 'Keselamatan jarum dan benda tajam',
+    reviewSection: 'keselamatan-jarum-dan-benda-tajam-sharps-safety',
   },
   {
     id: 7,
@@ -89,6 +101,8 @@ export const quiz = [
     answer: 'B',
     explanation: 'Mata harus segera diirigasi menggunakan air bersih, saline, atau cairan irigasi steril, kemudian pajanan dilaporkan dan dinilai secara medis.',
     module: '/post-exposure',
+    reviewTopic: 'Penanganan pajanan pada mata',
+    reviewSection: 'tindakan-pertama',
   },
   {
     id: 8,
@@ -102,5 +116,7 @@ export const quiz = [
     answer: 'B',
     explanation: 'PEP HIV harus dimulai sesegera mungkin jika diindikasikan dan tidak lebih dari 72 jam setelah pajanan. Jangan menunggu munculnya gejala.',
     module: '/post-exposure',
+    reviewTopic: 'Waktu pemberian profilaksis pascapajanan (PEP) HIV',
+    reviewSection: 'profilaksis-pascapajanan-postexposure-prophylaxispep',
   },
 ]

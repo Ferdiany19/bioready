@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { Link, matchPath, Outlet, useLocation } from 'react-router-dom'
 import { exposurePath, notFoundTitle, pages, siteName } from '../data/navigation.js'
-import Disclaimer from './Disclaimer.jsx'
 import Navbar from './Navbar.jsx'
+import ReferenceSlider from './ReferenceSlider.jsx'
 
 export default function Layout() {
   const { hash, key, pathname } = useLocation()
@@ -15,8 +15,11 @@ export default function Layout() {
 
     const section = hash && document.getElementById(hash.slice(1))
     if (section) {
+      const details = section.closest('details')
+      if (details) details.open = true
       section.focus({ preventScroll: true })
-      section.scrollIntoView()
+      const smooth = details && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      section.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' })
     } else if (previousLocationKey.current !== key) {
       window.scrollTo(0, 0)
       main.current.focus({ preventScroll: true })
@@ -40,20 +43,10 @@ export default function Layout() {
         className={`mx-auto w-full max-w-7xl flex-1 scroll-mt-16 px-4 py-12 focus:outline-none sm:px-8 sm:py-20 xl:scroll-mt-20 ${pathname === '/' ? '' : 'lg:max-w-none'}`}
       >
         <Outlet />
-        {page?.showDisclaimer && (
-          <aside
-            aria-label="Disclaimer"
-            className="mt-8 max-w-3xl rounded-lg border border-teal-200 bg-teal-50 p-4 text-sm leading-relaxed sm:p-5"
-          >
-            <Disclaimer />
-          </aside>
-        )}
       </main>
       <footer className="border-t border-slate-200 bg-slate-50">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-8 sm:pr-68">
-          <div className="max-w-2xl text-sm leading-relaxed text-slate-700">
-            <Disclaimer />
-          </div>
+          <ReferenceSlider />
         </div>
       </footer>
       <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))] sm:inset-x-auto sm:right-0 sm:px-6">

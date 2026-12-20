@@ -6,7 +6,7 @@ export default function ContentTable({ label, columns, rows }) {
       tabIndex={0}
       className="overflow-x-auto rounded-xl border border-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
     >
-      <table className="w-full min-w-lg border-collapse text-left text-sm leading-relaxed">
+      <table className="w-full min-w-lg border-collapse text-left text-[0.875rem] leading-relaxed">
         <thead className="bg-teal-50 text-brand-navy">
           <tr>
             {columns.map((column) => (

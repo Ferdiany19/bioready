@@ -4,6 +4,7 @@ import ArticleSection from '../components/ArticleSection.jsx'
 import Callout from '../components/Callout.jsx'
 import ContentTable from '../components/ContentTable.jsx'
 import { referencesPath } from '../data/navigation.js'
+import { preventionComponents } from '../data/preventionComponents.js'
 
 const handHygieneMoments = [
   {
@@ -39,7 +40,48 @@ export default function PreventionGuide({ title }) {
       <ArticleSection id="kewaspadaan-standar-standard-precautions" title="Kewaspadaan standar (Standard Precautions)">
         <p>Kewaspadaan standar merupakan tindakan pencegahan infeksi dasar yang harus diterapkan kepada seluruh pasien, tanpa bergantung pada apakah pasien telah diketahui memiliki penyakit infeksi atau belum.</p>
         <p>Penerapannya didasarkan pada penilaian risiko terhadap kemungkinan kontak dengan darah, cairan tubuh, sekret, ekskret, kulit tidak utuh, dan bahan yang berpotensi infeksius.</p>
-        <p>Komponen utama meliputi kebersihan tangan, penggunaan APD, etika batuk, teknik aseptik, keselamatan benda tajam, dekontaminasi alat, kebersihan lingkungan, serta pengelolaan limbah.</p>
+        <h3 id="komponen-utama-pencegahan" className="text-lg font-semibold text-brand-navy">Komponen Utama Pencegahan</h3>
+        <ol aria-labelledby="komponen-utama-pencegahan" role="list" className="grid max-w-5xl list-none! gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4">
+          {preventionComponents.map(({ title, description, section, image, alt, imagePosition }, index) => (
+            <li key={image} className="min-w-0">
+              <Link
+                to={`#${section}`}
+                className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-50 hover:border-teal-600 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy motion-safe:transition-[border-color,box-shadow]"
+              >
+                <span className="flex min-h-12 items-center gap-1.5 bg-brand-navy px-2.5 py-1.5 text-sm leading-snug font-semibold text-white">
+                  <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-full bg-teal-100 text-sm font-bold text-brand-navy">
+                    {index + 1}
+                  </span>
+                  {title}
+                </span>
+                <img
+                  src={`${import.meta.env.BASE_URL}illustrations/prevention/${image}`}
+                  alt={alt}
+                  loading="lazy"
+                  decoding="async"
+                  className={`aspect-video w-full object-cover ${imagePosition ?? 'object-center'}`}
+                />
+                <span className="flex-1 p-2.5 text-sm leading-snug text-slate-700">{description}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+        {/* <details className="rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-600">
+          <summary className="cursor-pointer rounded-sm font-medium text-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy">
+            Sumber dan lisensi gambar
+          </summary>
+          <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+            {preventionComponents.map(({ image, title, credit, source, license }) => (
+              <li key={image}>
+                {title}: <a href={source} target="_blank" rel="noopener noreferrer" className="text-teal-800 underline underline-offset-2">{credit}</a> (
+                {license.url ? (
+                  <a href={license.url} target="_blank" rel="noopener noreferrer" className="text-teal-800 underline underline-offset-2">{license.label}</a>
+                ) : license.label})
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2">Ukuran foto disesuaikan dan sebagian tampilan dipotong mengikuti ukuran kartu.</p>
+        </details> */}
       </ArticleSection>
       <ArticleSection id="kebersihan-tangan-hand-hygiene" title="Kebersihan tangan (Hand Hygiene)">
         <p>Kebersihan tangan merupakan salah satu tindakan paling penting untuk mencegah penularan mikroorganisme di fasilitas pelayanan kesehatan.</p>
@@ -175,9 +217,9 @@ export default function PreventionGuide({ title }) {
           <p>keselamatan tenaga kesehatan merupakan tanggung jawab bersama antara pekerja dan fasilitas pelayanan kesehatan.</p>
         </Callout>
       </ArticleSection>
-      <Link to={referencesPath} className="inline-flex min-h-11 items-center rounded-sm font-semibold text-teal-800 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy">
+      {/* <Link to={referencesPath} className="inline-flex min-h-11 items-center rounded-sm font-semibold text-teal-800 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy">
         Referensi awal
-      </Link>
+      </Link> */}
     </ArticlePage>
   )
 }

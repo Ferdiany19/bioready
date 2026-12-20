@@ -4,7 +4,17 @@
   --color-brand-teal: #0f9d9a;
   --color-brand-navy: #12305a;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.1875rem;
+  --text-2xl: 1.4375rem;
+  --text-3xl: 1.8125rem;
+  --text-4xl: 2.1875rem;
+  --text-5xl: 2.9375rem;
   --animate-assessment-enter: assessment-enter 200ms ease-out;
+  --animate-reference-enter: reference-enter 300ms ease-out;
 
   @keyframes assessment-enter {
     from {
@@ -15,5 +25,71 @@
       opacity: 1;
       transform: translateY(0);
     }
+  }
+
+  @keyframes reference-enter {
+    from {
+      opacity: 0;
+      transform: translateX(1rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
+
+@layer base {
+  body {
+    font-size: var(--text-base);
+  }
+}
+
+@layer components {
+  .post-exposure {
+    --text-base: 0.875rem;
+    --text-lg: 0.9375rem;
+    --text-xl: var(--text-lg);
+    --text-2xl: var(--text-lg);
+    --text-3xl: 1.6875rem;
+    --text-5xl: 2.8125rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+      .article-section-disclosure {
+        interpolate-size: allow-keywords;
+      }
+
+      .article-section-disclosure::details-content {
+        block-size: 0;
+        overflow: clip;
+        opacity: 0;
+        transition: block-size 320ms ease, opacity 240ms ease, content-visibility 320ms allow-discrete;
+      }
+
+      .article-section-disclosure[open]::details-content {
+        block-size: auto;
+        opacity: 1;
+      }
+    }
+
+    @supports not ((interpolate-size: allow-keywords) and selector(details::details-content)) {
+      .article-section-disclosure[open] > .article-section-content {
+        animation: article-section-open 320ms ease both;
+      }
+    }
+  }
+}
+
+@keyframes article-section-open {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+
+  to {
+    grid-template-rows: 1fr;
+    opacity: 1;
   }
 }

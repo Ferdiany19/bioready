@@ -10,7 +10,7 @@ const checklistRecommendations = {
 
 export default function LearningLinks({ modules, checklist = false }) {
   return (
-    <ul className="space-y-1">
+    <ul className="space-y-2">
       {modules.map((path) => {
         const title = checklist
           ? checklistRecommendations[path]
@@ -20,7 +20,7 @@ export default function LearningLinks({ modules, checklist = false }) {
           <li key={path}>
             <Link
               to={path}
-              className="inline-flex min-h-11 items-center rounded-sm font-semibold text-teal-800 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
+              className="inline-flex min-h-11 items-center rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 font-semibold text-blue-800 underline underline-offset-4 hover:bg-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
             >
               {title}
             </Link>
