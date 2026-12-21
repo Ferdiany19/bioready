@@ -31,4 +31,8 @@ export const references = [
     title: 'World Health Organization. Health-care facility recommendations for standard precautions.',
     url: 'https://cdn.who.int/media/docs/default-source/documents/health-topics/standard-precautions-in-health-care.pdf',
   },
+  {
+    title: 'Permenkes Nomor 11 Tahun 2022 tentang Pelayanan Kesehatan Penyakit Akibat Kerja',
+    url: 'https://jdih.kemkes.go.id/documents/peraturan-menteri-kesehatan-nomor-11-tahun-2022'
+  }
 ]

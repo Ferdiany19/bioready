@@ -133,7 +133,7 @@ export default function PreventionGuide({ title }) {
           rows={[
             ['Sarung tangan', 'Mengurangi kontak tangan dengan darah, cairan tubuh, dan bahan infeksius.'],
             ['Masker medis', 'Mengurangi paparan percikan dan droplet sesuai indikasi.'],
-            ['Respirator', 'Memberikan perlindungan pernapasan terhadap partikel udara sesuai jenis dan standar respirator.'],
+            ['Respirator', 'Memberikan perlindungan pernapasan terhadap partikel udara (airbone transmission) sesuai jenis dan standar respirator.'],
             ['Pelindung mata/goggles', 'Melindungi mata dari percikan.'],
             ['Face shield', 'Melindungi wajah dari percikan; digunakan sesuai penilaian risiko.'],
             ['Gaun pelindung/apron', 'Melindungi kulit dan pakaian dari kontaminasi.'],

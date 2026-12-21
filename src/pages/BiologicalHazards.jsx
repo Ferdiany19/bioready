@@ -14,10 +14,10 @@ export default function BiologicalHazards({ title }) {
           label="Jenis bahaya biologis"
           columns={['Jenis agen', 'Contoh', 'Potensi gangguan kesehatan']}
           rows={[
-            ['Virus', 'Hepatitis B, hepatitis C, HIV, influenza', 'Infeksi virus dengan manifestasi yang berbeda-beda.'],
-            ['Bakteri', 'Mycobacterium tuberculosis, Staphylococcus aureus', 'Tuberkulosis dan infeksi bakteri.'],
+            ['Virus', 'Hepatitis B, hepatitis C, HIV, influenza, Varicella zoster virus (varicella), virus campak', 'Infeksi virus dengan manifestasi yang berbeda-beda.'],
+            ['Bakteri', 'Mycobacterium tuberculosis, Staphylococcus aureus, Streoticiccus spp., Neisseria meningitidis', 'Tuberkulosis dan infeksi bakteri.'],
             ['Jamur', 'Candida spp., Aspergillus spp.', 'Infeksi jamur, terutama pada individu rentan.'],
-            ['Parasit', 'Plasmodium spp.', 'Malaria dan penyakit parasitik lainnya.'],
+            ['Parasit', 'Plasmodium spp., Toxoplasma gondii', 'Malaria dan penyakit parasitik lainnya.'],
           ]}
         />
         <p>Tidak semua mikroorganisme memiliki tingkat risiko yang sama. Risiko bergantung pada jenis agen, konsentrasi, jalur masuk, durasi pajanan, serta kondisi individu yang terpajan.</p>
